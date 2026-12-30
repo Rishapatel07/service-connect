@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home | Service Connect</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="home-page">
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <a href="/home" class="brand">
+        <span class="brand-icon">✦</span> Service Connect
+    </a>
+
+    <div class="nav-links">
+        <a href="/home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#services">Services</a>
+        <a href="/my-bookings">My Bookings</a>
+        <a href="/admin">Admin</a>
+    </div>
+
+    <a href="/" class="nav-login">Logout ↗</a>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tagline">YOUR EVERYDAY SERVICE PARTNER</span>
+
+        <h1>
+            Find the Right Service
+            <span>For Every Need.</span>
+        </h1>
+
+        <p>
+            Trusted professionals, reliable services and
+            effortless bookings. Everything you need in one place.
+        </p>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="serviceSearch"
+                placeholder="What service do you need?"
+                autocomplete="off"
+            >
+
+            <button type="button" id="searchButton">
+                Search →
+            </button>
+
+        </div>
+
+        <div class="hero-note">
+            ✓ Easy Booking &nbsp; ✓ Trusted Professionals
+        </div>
+
+    </div>
+
+
+    <div class="hero-art">
+
+        <div class="art-circle">
+            <span>🏡</span>
+        </div>
+
+        <div class="floating-card">
+            ⭐ Trusted Services
+        </div>
+
+        <div class="floating-card second-card">
+            ⚡ Quick Booking
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="section-container" id="categories">
+
+    <div class="section-title">
+
+        <div>
+            <span class="tagline">EXPLORE</span>
+
+            <h2>Browse Categories</h2>
+
+            <p>Find exactly what you are looking for.</p>
+        </div>
+
+    </div>
+
+
+    <div class="category-grid">
+
+        <div class="category-card" data-search="cleaning home cleaning">
+            <span>🧹</span>
+            <h3>Home Cleaning</h3>
+            <p>Keep your home fresh.</p>
+        </div>
+
+        <div class="category-card" data-search="plumbing plumber">
+            <span>🔧</span>
+            <h3>Plumbing</h3>
+            <p>Expert plumbing solutions.</p>
+        </div>
+
+        <div class="category-card" data-search="electrician electrical">
+            <span>💡</span>
+            <h3>Electrician</h3>
+            <p>Safe electrical services.</p>
+        </div>
+
+        <div class="category-card" data-search="beauty salon">
+            <span>💇</span>
+            <h3>Beauty & Salon</h3>
+            <p>Beauty at your doorstep.</p>
+        </div>
+
+        <div class="category-card" data-search="ac repair air conditioning">
+            <span>❄️</span>
+            <h3>AC Repair</h3>
+            <p>Stay cool and comfortable.</p>
+        </div>
+
+        <div class="category-card" data-search="painting painter">
+            <span>🎨</span>
+            <h3>Painting</h3>
+            <p>Give your home a new look.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- POPULAR SERVICES -->
+
+<section class="section-container services-section" id="services">
+
+    <div class="section-title">
+
+        <div>
+            <span class="tagline">POPULAR CHOICES</span>
+
+            <h2>Popular Services</h2>
+
+            <p>Discover services loved by our customers.</p>
+        </div>
+
+    </div>
+
+
+    <div class="service-grid" id="serviceGrid">
+
+
+        <!-- SERVICE 1: HOME CLEANING -->
+
+        <div class="service-card" data-category="cleaning home cleaning">
+
+            <div class="service-image">🧹</div>
+
+            <div class="service-info">
+
+                <span class="service-label">HOME CARE</span>
+
+                <h3>Home Deep Cleaning</h3>
+
+                <p>Complete home cleaning by professionals.</p>
+
+                <div class="service-bottom">
+                    <strong>₹499 onwards</strong>
+
+                    <a href="/service?name=Home%20Cleaning">View →</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SERVICE 2: PLUMBING -->
+
+        <div class="service-card" data-category="plumbing plumber">
+
+            <div class="service-image">🔧</div>
+
+            <div class="service-info">
+
+                <span class="service-label">REPAIR</span>
+
+                <h3>Plumbing Services</h3>
+
+                <p>Professional plumbing and leakage repair.</p>
+
+                <div class="service-bottom">
+                    <strong>₹299 onwards</strong>
+
+                    <a href="/service?name=Plumbing">View →</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SERVICE 3: ELECTRICIAN -->
+
+        <div class="service-card" data-category="electrician electrical">
+
+            <div class="service-image">💡</div>
+
+            <div class="service-info">
+
+                <span class="service-label">ELECTRICAL</span>
+
+                <h3>Electrician Services</h3>
+
+                <p>Reliable electrical installation and repair.</p>
+
+                <div class="service-bottom">
+                    <strong>₹399 onwards</strong>
+
+                    <a href="/service?name=Electrician">View →</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SERVICE 4: BEAUTY & SALON -->
+
+        <div class="service-card" data-category="beauty salon">
+
+            <div class="service-image">💇</div>
+
+            <div class="service-info">
+
+                <span class="service-label">PERSONAL CARE</span>
+
+                <h3>Beauty & Salon</h3>
+
+                <p>Professional beauty services at home.</p>
+
+                <div class="service-bottom">
+                    <strong>₹599 onwards</strong>
+
+                    <a href="/service?name=Beauty%20%26%20Salon">View →</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SERVICE 5: AC REPAIR -->
+
+        <div class="service-card" data-category="ac repair air conditioning">
+
+            <div class="service-image">❄️</div>
+
+            <div class="service-info">
+
+                <span class="service-label">APPLIANCE CARE</span>
+
+                <h3>AC Repair</h3>
+
+                <p>AC servicing and maintenance solutions.</p>
+
+                <div class="service-bottom">
+                    <strong>₹499 onwards</strong>
+
+                    <a href="/service?name=AC%20Repair">View →</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SERVICE 6: PAINTING -->
+
+        <div class="service-card" data-category="painting painter">
+
+            <div class="service-image">🎨</div>
+
+            <div class="service-info">
+
+                <span class="service-label">HOME IMPROVEMENT</span>
+
+                <h3>Home Painting</h3>
+
+                <p>Refresh your walls with expert painters.</p>
+
+                <div class="service-bottom">
+                    <strong>₹999 onwards</strong>
+
+                    <a href="/service?name=Painting">View →</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <p id="noResults" style="display:none; text-align:center; padding:30px;">
+        No services found. Please try another search.
+    </p>
+
+
+    <button id="showAllButton" type="button"
+    style="display:none; margin:20px auto; padding:12px 25px; background:#101D35; color:white; border:0; border-radius:8px; cursor:pointer;">
+
+        Show All Services
+
+    </button>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section class="why-section">
+
+    <span class="tagline">WHY SERVICE CONNECT?</span>
+
+    <h2>Making Your Life Easier.</h2>
+
+    <div class="why-grid">
+
+        <div>
+            <span>🛡️</span>
+            <h3>Trusted Professionals</h3>
+            <p>Find reliable service providers.</p>
+        </div>
+
+        <div>
+            <span>⚡</span>
+            <h3>Quick Booking</h3>
+            <p>Book your preferred service easily.</p>
+        </div>
+
+        <div>
+            <span>💰</span>
+            <h3>Affordable Pricing</h3>
+            <p>Explore services at great prices.</p>
+        </div>
+
+        <div>
+            <span>🤝</span>
+            <h3>Easy Experience</h3>
+            <p>Convenient service discovery.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <h2>✦ Service Connect</h2>
+
+    <p>Connect. Book. Relax.</p>
+
+    <p>© 2026 Service Connect. All Rights Reserved.</p>
+
+</footer>
+
+
+<!-- WORKING SEARCH JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const searchInput = document.getElementById("serviceSearch");
+
+    const searchButton = document.getElementById("searchButton");
+
+    const serviceCards = document.querySelectorAll(".service-card");
+
+    const noResults = document.getElementById("noResults");
+
+    const showAllButton = document.getElementById("showAllButton");
+
+
+    function performSearch() {
+
+        const searchValue = searchInput.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+
+        serviceCards.forEach(function(card) {
+
+            const serviceName = card.querySelector("h3").textContent.toLowerCase();
+
+            const category = card.getAttribute("data-category").toLowerCase();
+
+            const matches =
+                serviceName.includes(searchValue) ||
+                category.includes(searchValue);
+
+            card.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+
+        });
+
+
+        noResults.style.display = visibleCount === 0 ? "block" : "none";
+
+        showAllButton.style.display =
+            searchValue !== "" ? "block" : "none";
+
+        document.getElementById("services").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+
+    searchButton.addEventListener("click", performSearch);
+
+
+    searchInput.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            performSearch();
+
+        }
+
+    });
+
+
+    searchInput.addEventListener("input", function() {
+
+        if (this.value.trim() === "") {
+
+            serviceCards.forEach(function(card) {
+                card.style.display = "";
+            });
+
+            noResults.style.display = "none";
+
+            showAllButton.style.display = "none";
+
+        }
+
+    });
+
+
+    showAllButton.addEventListener("click", function() {
+
+        searchInput.value = "";
+
+        serviceCards.forEach(function(card) {
+            card.style.display = "";
+        });
+
+        noResults.style.display = "none";
+
+        showAllButton.style.display = "none";
+
+    });
+
+
+    // CATEGORY FILTERING
+
+    document.querySelectorAll(".category-card").forEach(function(categoryCard) {
+
+        categoryCard.style.cursor = "pointer";
+
+        categoryCard.addEventListener("click", function() {
+
+            searchInput.value = this.getAttribute("data-search").split(" ")[0];
+
+            performSearch();
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

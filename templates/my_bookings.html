@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings | Service Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #FFF9F2;
+            color: #101D35;
+        }
+
+        nav {
+            background: #101D35;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #FF7139;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #FF7139;
+        }
+
+        .heading {
+            padding: 45px 8% 20px;
+        }
+
+        .heading h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .heading h1 span {
+            color: #FF7139;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px 8%;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .stat-card h3 {
+            color: #777;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin-top: 10px;
+        }
+
+        .booking-section {
+            padding: 30px 8% 60px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 22px;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .booking-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .service-icon {
+            width: 65px;
+            height: 65px;
+            background: #FFF0E8;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .booking-info h3 {
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .booking-info p {
+            color: #888;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .status {
+            background: #E3F8EB;
+            color: #16834A;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .sample-note {
+            background: #FFF0E8;
+            color: #9A4A26;
+            padding: 13px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .book-btn {
+            display: inline-block;
+            background: #FF7139;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .book-btn:hover {
+            background: #e85e29;
+        }
+
+        footer {
+            background: #101D35;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-card {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 12px;
+            }
+
+            .booking-section, .heading, .stats {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Service<span>Connect.</span></div>
+
+        <div>
+            <a href="/home">Home</a>
+            <a href="/booking">Book Service</a>
+        </div>
+    </nav>
+
+    <section class="heading">
+        <h1>My <span>Bookings</span></h1>
+        <p>Manage and view your service booking details.</p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Total Bookings</h3>
+            <h2>03</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed</h3>
+            <h2>02</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <h2>01</h2>
+        </div>
+
+    </section>
+
+    <section class="booking-section">
+
+        <div class="section-title">
+            <h2>Recent Bookings</h2>
+            <a href="/booking" class="book-btn">+ Book Service</a>
+        </div>
+
+        <div class="sample-note">
+            ⚠️ These are sample bookings for project demonstration.
+            Actual bookings are not stored.
+        </div>
+
+        <div class="booking-card">
+
+            <div class="booking-info">
+                <div class="service-icon">🧹</div>
+
+                <div>
+                    <h3>Home Cleaning</h3>
+                    <p>Booking ID: SC1024</p>
+                    <p>📅 10 December 2026</p>
+                </div>
+            </div>
+
+            <span class="status">Completed</span>
+
+        </div>
+
+        <div class="booking-card">
+
+            <div class="booking-info">
+                <div class="service-icon">🔧</div>
+
+                <div>
+                    <h3>Plumbing Service</h3>
+                    <p>Booking ID: SC1025</p>
+                    <p>📅 15 December 2026</p>
+                </div>
+            </div>
+
+            <span class="status">Completed</span>
+
+        </div>
+
+        <div class="booking-card">
+
+            <div class="booking-info">
+                <div class="service-icon">❄️</div>
+
+                <div>
+                    <h3>AC Repair</h3>
+                    <p>Booking ID: SC1026</p>
+                    <p>📅 30 December 2026</p>
+                </div>
+            </div>
+
+            <span class="status"
+                  style="background:#FFF0D8;color:#B7791F;">
+                Pending
+            </span>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Service Connect. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

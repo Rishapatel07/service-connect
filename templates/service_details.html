@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Service Details | Service Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #FFF9F2;
+            color: #101D35;
+        }
+
+        nav {
+            background: #101D35;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #FF7139;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #FF7139;
+        }
+
+        .breadcrumb {
+            padding: 25px 8%;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: #FF7139;
+            text-decoration: none;
+        }
+
+        .details-container {
+            max-width: 1100px;
+            margin: 15px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .service-visual {
+            background: #101D35;
+            min-height: 390px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .service-icon {
+            font-size: 110px;
+            margin-bottom: 20px;
+        }
+
+        .service-visual p {
+            color: #FFB18F;
+            font-size: 14px;
+        }
+
+        .service-info h1 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .service-info h1 span {
+            color: #FF7139;
+        }
+
+        .description {
+            color: #777;
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .features {
+            margin-bottom: 25px;
+        }
+
+        .features h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .features p {
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        .price {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .price small {
+            color: #888;
+        }
+
+        .price h2 {
+            color: #FF7139;
+            font-size: 27px;
+        }
+
+        .book-btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #FF7139;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            background: #e85e29;
+            transform: translateY(-2px);
+        }
+
+        .why-section {
+            background: white;
+            padding: 45px 8%;
+            text-align: center;
+        }
+
+        .why-section h2 {
+            font-size: 27px;
+            margin-bottom: 30px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .why-card {
+            padding: 22px;
+            background: #FFF9F2;
+            border-radius: 12px;
+        }
+
+        .why-card h3 {
+            margin: 12px 0 7px;
+            font-size: 16px;
+        }
+
+        .why-card p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        footer {
+            background: #101D35;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 750px) {
+            .details-container {
+                grid-template-columns: 1fr;
+            }
+
+            .service-visual {
+                min-height: 270px;
+            }
+
+            .service-info h1 {
+                font-size: 28px;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Service<span>Connect.</span></div>
+
+        <div>
+            <a href="/home">Home</a>
+            <a href="/my-bookings">My Bookings</a>
+        </div>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="/home">Home</a> / Services / <span id="breadcrumbName">Home Cleaning</span>
+    </div>
+
+    <section class="details-container">
+
+        <div class="service-visual">
+            <div class="service-icon" id="serviceIcon">🧹</div>
+            <p>Professional Service • Trusted Experts</p>
+        </div>
+
+        <div class="service-info">
+
+            <h1 id="serviceTitle">Home <span>Cleaning</span></h1>
+
+            <p class="description" id="serviceDescription">
+                Enjoy a clean and comfortable home with our professional
+                home cleaning services. Our service is designed to make
+                your everyday life easier.
+            </p>
+
+            <div class="features">
+                <h3>What You Get</h3>
+
+                <p>✓ Experienced service professionals</p>
+                <p>✓ Quality service and support</p>
+                <p>✓ Convenient booking process</p>
+                <p>✓ Customer-friendly experience</p>
+            </div>
+
+            <div class="price">
+                <small>Starting Price</small>
+                <h2 id="servicePrice">₹499 onwards</h2>
+            </div>
+
+            <a href="/booking" class="book-btn" id="bookButton">
+                Book This Service →
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="why-section">
+
+        <h2>Why Choose Service Connect?</h2>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <div style="font-size:35px;">⭐</div>
+                <h3>Trusted Professionals</h3>
+                <p>Find reliable professionals for your service needs.</p>
+            </div>
+
+            <div class="why-card">
+                <div style="font-size:35px;">⏰</div>
+                <h3>Easy Booking</h3>
+                <p>Choose your preferred service and booking time.</p>
+            </div>
+
+            <div class="why-card">
+                <div style="font-size:35px;">💯</div>
+                <h3>Quality Experience</h3>
+                <p>Enjoy a simple and convenient service experience.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Service Connect. All Rights Reserved.
+    </footer>
+
+    <script>
+
+        const services = {
+
+            "Home Cleaning": {
+                icon: "🧹",
+                price: "₹499 onwards",
+                description: "Enjoy a clean and comfortable home with our professional home cleaning services. Our service is designed to make your everyday life easier."
+            },
+
+            "Plumbing": {
+                icon: "🔧",
+                price: "₹299 onwards",
+                description: "Get help with leaking taps, blocked pipes, bathroom fittings and other plumbing requirements with our plumbing service."
+            },
+
+            "Electrician": {
+                icon: "⚡",
+                price: "₹249 onwards",
+                description: "Find assistance for electrical repairs, switchboard problems, lighting installation and other electrical requirements."
+            },
+
+            "AC Repair": {
+                icon: "❄️",
+                price: "₹499 onwards",
+                description: "Get assistance with AC servicing, cooling problems, maintenance and general air conditioner repairs."
+            },
+
+            "Beauty & Salon": {
+                icon: "💇",
+                price: "₹399 onwards",
+                description: "Explore convenient beauty and salon services, including grooming and personal care services."
+            },
+
+            "Painting": {
+                icon: "🎨",
+                price: "₹999 onwards",
+                description: "Give your home a fresh look with painting services for walls, rooms and other spaces."
+            }
+
+        };
+
+        const params = new URLSearchParams(window.location.search);
+
+        const selectedService = params.get("name") || "Home Cleaning";
+
+        const service = services[selectedService] || services["Home Cleaning"];
+
+        document.getElementById("serviceIcon").textContent = service.icon;
+
+        document.getElementById("serviceTitle").innerHTML =
+            selectedService.replace("&", "&amp;") + ' <span>Service</span>';
+
+        document.getElementById("breadcrumbName").textContent = selectedService;
+
+        document.getElementById("serviceDescription").textContent =
+            service.description;
+
+        document.getElementById("servicePrice").textContent =
+            service.price;
+
+        document.getElementById("bookButton").href =
+            "/booking?service=" + encodeURIComponent(selectedService);
+
+    </script>
+
+</body>
+</html>

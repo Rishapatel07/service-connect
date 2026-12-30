@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Service Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #FFF9F2;
+            color: #101D35;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #101D35;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #FF7139;
+        }
+
+        .sidebar h4 {
+            color: #9DA8BA;
+            font-size: 11px;
+            margin: 25px 12px 12px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #DCE2EC;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            font-size: 14px;
+            margin-bottom: 7px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #FF7139;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #FF7139;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .admin-profile p {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .admin-profile small {
+            color: #888;
+        }
+
+        .welcome {
+            background: #101D35;
+            color: white;
+            padding: 28px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #DCE2EC;
+            font-size: 13px;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .stat-icon {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            margin-top: 7px;
+        }
+
+        /* TABLE */
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            overflow-x: auto;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+        }
+
+        .section-heading span {
+            color: #FF7139;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        th {
+            color: #888;
+            font-weight: 600;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .completed {
+            background: #E3F8EB;
+            color: #16834A;
+        }
+
+        .pending {
+            background: #FFF0D8;
+            color: #B7791F;
+        }
+
+        /* SERVICES */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .service-card {
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .service-card .icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .service-card h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .service-card p {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .sample-note {
+            background: #FFF0E8;
+            color: #9A4A26;
+            padding: 13px 16px;
+            border-radius: 9px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            padding: 15px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1050px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .sidebar h4 {
+                display: none;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin-right: 5px;
+                padding: 9px;
+                font-size: 12px;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Service<span>Connect.</span>
+        </div>
+
+        <h4>MAIN MENU</h4>
+
+        <a href="#dashboard" class="active">📊 Dashboard</a>
+        <a href="#bookings">📅 Bookings</a>
+        <a href="#services">🛠️ Services</a>
+
+        <h4>OTHER</h4>
+
+        <a href="/home">🏠 View Website</a>
+        <a href="/my-bookings">👤 My Bookings</a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="topbar" id="dashboard">
+
+            <h1>Admin Dashboard</h1>
+
+            <div class="admin-profile">
+
+                <div class="profile-icon">A</div>
+
+                <div>
+                    <p>Administrator</p>
+                    <small>Demo Admin Panel</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- WELCOME -->
+
+        <div class="welcome">
+
+            <h2>Welcome Back, Admin! 👋</h2>
+
+            <p>
+                Here's an overview of your Service Connect platform.
+                Manage services and monitor bookings from here.
+            </p>
+
+        </div>
+
+
+        <div class="sample-note">
+            ⚠️ Demonstration dashboard: All statistics, revenue
+            and bookings below are sample data, not live records.
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <p>Total Customers</p>
+                <h2>250</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <p>Total Bookings</p>
+                <h2>180</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🛠️</div>
+                <p>Available Services</p>
+                <h2>06</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <p>Sample Revenue</p>
+                <h2>₹45K</h2>
+            </div>
+
+        </section>
+
+
+        <!-- BOOKINGS TABLE -->
+
+        <section class="section" id="bookings">
+
+            <div class="section-heading">
+
+                <h2>Recent Bookings</h2>
+
+                <span>View All</span>
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>SC1024</td>
+                        <td>Rahul Sharma</td>
+                        <td>Home Cleaning</td>
+                        <td>10 Dec 2026</td>
+                        <td>
+                            <span class="status completed">
+                                Completed
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>SC1025</td>
+                        <td>Priya Patel</td>
+                        <td>Plumbing</td>
+                        <td>15 Dec 2026</td>
+                        <td>
+                            <span class="status completed">
+                                Completed
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>SC1026</td>
+                        <td>Aarav Mehta</td>
+                        <td>AC Repair</td>
+                        <td>30 Dec 2026</td>
+                        <td>
+                            <span class="status pending">
+                                Pending
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>SC1027</td>
+                        <td>Neha Shah</td>
+                        <td>Electrician</td>
+                        <td>31 Dec 2026</td>
+                        <td>
+                            <span class="status pending">
+                                Pending
+                            </span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- SERVICES -->
+
+        <section class="section" id="services">
+
+            <div class="section-heading">
+
+                <h2>Available Services</h2>
+
+                <span>6 Services</span>
+
+            </div>
+
+            <div class="service-grid">
+
+                <div class="service-card">
+                    <div class="icon">🧹</div>
+                    <h3>Home Cleaning</h3>
+                    <p>Professional home cleaning services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">🔧</div>
+                    <h3>Plumbing</h3>
+                    <p>Quick and reliable plumbing services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">⚡</div>
+                    <h3>Electrician</h3>
+                    <p>Electrical repair and installation.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">❄️</div>
+                    <h3>AC Repair</h3>
+                    <p>AC maintenance and repair services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">💇</div>
+                    <h3>Beauty & Salon</h3>
+                    <p>Professional beauty services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">🎨</div>
+                    <h3>Painting</h3>
+                    <p>Home painting and decoration.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="footer">
+            © 2026 Service Connect. All Rights Reserved.
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
